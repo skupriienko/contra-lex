@@ -1,0 +1,17 @@
+[package]
+name = "contra_lex_core"
+version = "1.0.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Pure Safe Rust core for Contra Proferentem asymmetry scoring and Zipf-Mandelbrot token-frequency profiling."
+
+[lib]
+name = "contra_lex_core"
+path = "src/lib.rs"
+crate-type = ["rlib"]
+
+[[bin]]
+name = "contra-lex-worker"
+path = "src/main.rs"
+
+[dependencies]
