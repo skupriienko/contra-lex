@@ -1,4 +1,5 @@
 """Abilene-paradox false-consensus and passive-conflict contour detector (#53, #80)."""
+
 from __future__ import annotations
 
 from contra_lex.models import ConsensusReport, SectionContour
@@ -101,7 +102,9 @@ def analyze_consensus_contour(text: str) -> ConsensusReport:
         total_false_consensus += fc_hits
         total_dissent += d_hits
 
-        tension = round(min(100.0, (h_hits * 12.0 + p_hits * 22.0 + fc_hits * 18.0) / (d_hits + 1.0)), 2)
+        tension = round(
+            min(100.0, (h_hits * 12.0 + p_hits * 22.0 + fc_hits * 18.0) / (d_hits + 1.0)), 2
+        )
         contours.append(
             SectionContour(
                 section=sec_name,

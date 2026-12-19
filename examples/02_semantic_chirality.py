@@ -1,4 +1,5 @@
 """Example 2: Detect cross-team Semantic Chirality and build a Refraction glossary."""
+
 from __future__ import annotations
 
 import json

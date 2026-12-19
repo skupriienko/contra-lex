@@ -1,4 +1,5 @@
 """Pure Python 1:1 parity fallback for Pure Safe Rust contra_lex_core."""
+
 from __future__ import annotations
 
 import math
@@ -100,7 +101,9 @@ def score_contra_proferentem(text: str) -> dict[str, Any]:
     if total_signal == 0:
         asymmetry_score = 0.0
     else:
-        weighted = float(unilateral_hits) + 1.5 * float(discretion_hits) + 1.5 * float(liability_skew_hits)
+        weighted = (
+            float(unilateral_hits) + 1.5 * float(discretion_hits) + 1.5 * float(liability_skew_hits)
+        )
         raw = (weighted / (float(total_signal) + 1.0)) * 100.0
         asymmetry_score = round4(min(raw, 100.0))
 

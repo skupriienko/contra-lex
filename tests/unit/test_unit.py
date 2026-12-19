@@ -1,4 +1,5 @@
 """Unit tests for Contra-Lex core modules."""
+
 from __future__ import annotations
 
 from contra_lex.chirality import detect_chirality
@@ -58,8 +59,9 @@ def test_chirality_and_refraction() -> None:
     assert "deletion" in report.shared_terms
     assert len(report.conflicts) == 1
     assert len(report.refraction_glossary) == 1
-    assert report.refraction_glossary[0].recommended_canonical_aliases["engineering"] != (
-        report.refraction_glossary[0].recommended_canonical_aliases["legal"]
+    assert (
+        report.refraction_glossary[0].recommended_canonical_aliases["engineering"]
+        != (report.refraction_glossary[0].recommended_canonical_aliases["legal"])
     )
 
 

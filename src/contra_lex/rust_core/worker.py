@@ -1,4 +1,5 @@
 """Leak-free hex-framed stdio client for Pure Safe Rust contra-lex-worker --worker."""
+
 from __future__ import annotations
 
 import atexit
@@ -50,9 +51,7 @@ def find_worker_binary() -> Path | None:
     return Path(found) if found else None
 
 
-def _terminate_proc_safely(
-    proc: subprocess.Popen[str] | None, *, force_kill: bool = False
-) -> None:
+def _terminate_proc_safely(proc: subprocess.Popen[str] | None, *, force_kill: bool = False) -> None:
     if proc is None:
         return
     for stream in (proc.stdin, proc.stdout):

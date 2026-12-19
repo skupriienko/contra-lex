@@ -1,4 +1,5 @@
 """Fuzz tests for resilience against arbitrary text and malformed RPC inputs."""
+
 from __future__ import annotations
 
 from hypothesis import given, settings

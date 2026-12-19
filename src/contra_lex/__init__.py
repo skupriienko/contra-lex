@@ -1,4 +1,5 @@
 """Contra-Lex: Adversarial contract, semantic chirality, and RFC consensus auditor."""
+
 from __future__ import annotations
 
 from contra_lex.chirality import detect_chirality
@@ -20,7 +21,7 @@ from contra_lex.rust_core import (
     score_contra_proferentem_with_backend,
 )
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 
 __all__ = [
     "ChiralityConflict",

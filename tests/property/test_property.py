@@ -1,4 +1,5 @@
 """Property-based tests verifying Rust/Python 1:1 parity and invariants."""
+
 from __future__ import annotations
 
 from hypothesis import given, settings

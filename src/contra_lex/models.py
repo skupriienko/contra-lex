@@ -1,4 +1,5 @@
 """Structured dataclasses for Contra-Lex audit and analysis reports."""
+
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass

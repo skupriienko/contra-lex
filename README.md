@@ -25,10 +25,12 @@ contra-lex zipf path/to/document.txt
 from contra_lex import audit_contract, detect_chirality, analyze_consensus_contour
 
 report = audit_contract("Customer shall indemnify Provider without liability.")
-chirality = detect_chirality({
-    "engineering": "Account deletion performs a soft-delete tombstone retained in backup.",
-    "legal": "Account deletion must immediately purge personal data with zero-retention.",
-})
+chirality = detect_chirality(
+    {
+        "engineering": "Account deletion performs a soft-delete tombstone retained in backup.",
+        "legal": "Account deletion must immediately purge personal data with zero-retention.",
+    }
+)
 consensus = analyze_consensus_contour("Obviously everyone agrees, though concerns remain.")
 ```
 

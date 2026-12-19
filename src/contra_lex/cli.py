@@ -1,4 +1,5 @@
 """Command-line interface for Contra-Lex."""
+
 from __future__ import annotations
 
 import argparse

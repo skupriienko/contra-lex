@@ -1,4 +1,5 @@
 """Contra Proferentem contract/SLA/DPA/ToS auditor (#109, #44)."""
+
 from __future__ import annotations
 
 import re
@@ -156,10 +157,18 @@ def _classify_clause(idx: int, heading: str, body: str) -> list[ClauseFinding]:
             )
         )
 
-    if any(
-        tok in low
-        for tok in ("terminate at any time", "without cause", "without prior notice", "without notice")
-    ) and "each party" not in low:
+    if (
+        any(
+            tok in low
+            for tok in (
+                "terminate at any time",
+                "without cause",
+                "without prior notice",
+                "without notice",
+            )
+        )
+        and "each party" not in low
+    ):
         findings.append(
             ClauseFinding(
                 clause_index=idx,
@@ -173,7 +182,13 @@ def _classify_clause(idx: int, heading: str, body: str) -> list[ClauseFinding]:
 
     if any(
         tok in low
-        for tok in ("without liability", "unlimited liability", "disclaims all warranties", "as-is", "as is")
+        for tok in (
+            "without liability",
+            "unlimited liability",
+            "disclaims all warranties",
+            "as-is",
+            "as is",
+        )
     ):
         findings.append(
             ClauseFinding(
@@ -186,7 +201,9 @@ def _classify_clause(idx: int, heading: str, body: str) -> list[ClauseFinding]:
             )
         )
 
-    if any(tok in low for tok in ("sole discretion", "sole and absolute discretion", "at its option")):
+    if any(
+        tok in low for tok in ("sole discretion", "sole and absolute discretion", "at its option")
+    ):
         findings.append(
             ClauseFinding(
                 clause_index=idx,

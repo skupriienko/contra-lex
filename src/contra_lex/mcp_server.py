@@ -1,4 +1,5 @@
 """6-tool Stdio JSON-RPC 2.0 MCP server for Contra-Lex (MAX_MCP_CHARS=8000)."""
+
 from __future__ import annotations
 
 import json
@@ -149,7 +150,7 @@ def handle_rpc_request(req: dict[str, Any]) -> dict[str, Any] | None:
             "result": {
                 "protocolVersion": PROTOCOL_VERSION,
                 "capabilities": {"tools": {}},
-                "serverInfo": {"name": "contra-lex-mcp", "version": "1.0.0"},
+                "serverInfo": {"name": "contra-lex-mcp", "version": "1.0.1"},
             },
         }
     if method == "ping":

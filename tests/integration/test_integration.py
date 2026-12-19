@@ -1,4 +1,5 @@
 """Integration tests for CLI, Rust worker, and 6-tool MCP server."""
+
 from __future__ import annotations
 
 import json
@@ -47,11 +48,15 @@ def test_cli_subcommands(tmp_path: Path, capsys: object) -> None:
 
 
 def test_mcp_six_tools_and_truncation() -> None:
-    init_resp = handle_rpc_request({"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}})
+    init_resp = handle_rpc_request(
+        {"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}}
+    )
     assert init_resp is not None
     assert init_resp["result"]["serverInfo"]["name"] == "contra-lex-mcp"
 
-    list_resp = handle_rpc_request({"jsonrpc": "2.0", "id": 2, "method": "tools/list", "params": {}})
+    list_resp = handle_rpc_request(
+        {"jsonrpc": "2.0", "id": 2, "method": "tools/list", "params": {}}
+    )
     assert list_resp is not None
     assert len(list_resp["result"]["tools"]) == 6
     names = {t["name"] for t in TOOLS}
@@ -76,13 +81,19 @@ def test_mcp_six_tools_and_truncation() -> None:
     assert call_resp is not None
     payload = call_resp["result"]["content"][0]["text"]
     assert len(payload) <= MAX_MCP_CHARS
-    assert json.loads(
-        handle_rpc_request(
-            {
-                "jsonrpc": "2.0",
-                "id": 4,
-                "method": "tools/call",
-                "params": {"name": "contra_zipf_profile", "arguments": {"text": "hello world hello"}},
-            }
-        )["result"]["content"][0]["text"]
-    )["zipf_profile"]["total_tokens"] == 3
+    assert (
+        json.loads(
+            handle_rpc_request(
+                {
+                    "jsonrpc": "2.0",
+                    "id": 4,
+                    "method": "tools/call",
+                    "params": {
+                        "name": "contra_zipf_profile",
+                        "arguments": {"text": "hello world hello"},
+                    },
+                }
+            )["result"]["content"][0]["text"]
+        )["zipf_profile"]["total_tokens"]
+        == 3
+    )

@@ -1,4 +1,5 @@
 """Pure Safe Rust worker bridge and 1:1 Python fallback parity exports."""
+
 from __future__ import annotations
 
 from contra_lex.rust_core.fallback import (

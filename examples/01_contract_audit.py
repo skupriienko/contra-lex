@@ -1,4 +1,5 @@
 """Example 1: Audit an asymmetric SaaS agreement with Contra Proferentem & Zipf."""
+
 from __future__ import annotations
 
 import json

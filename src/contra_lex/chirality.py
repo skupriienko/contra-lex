@@ -1,4 +1,5 @@
 """Cross-team Semantic Chirality detector (#96) and Refraction glossary (#121)."""
+
 from __future__ import annotations
 
 import re
@@ -196,7 +197,9 @@ def detect_chirality(docs: dict[str, str]) -> ChiralityReport:
     if not shared_terms:
         chirality_index = 0.0
     else:
-        chirality_index = round(min(100.0, (len(refraction_glossary) / len(shared_terms)) * 100.0), 2)
+        chirality_index = round(
+            min(100.0, (len(refraction_glossary) / len(shared_terms)) * 100.0), 2
+        )
 
     if chirality_index >= 60.0 or len(conflicts) >= 3:
         risk_grade = "CRITICAL"

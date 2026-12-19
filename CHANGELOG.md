@@ -2,6 +2,11 @@
 
 All notable changes to `contra-lex` will be documented in this file.
 
+## [1.0.1] - 2026-12-12
+
+### Changed
+- Standardized CI matrix, packaging floors, 5-tier smoke tests, and release hygiene.
+
 ## [1.0.0] - 2026-12-09
 - Initial v1.0.0 release of `contra-lex` (Pure Safe Rust `contra-lex-worker` + zero-dependency Python engine).
 - Added Contra Proferentem asymmetry & undefined-term contract auditor (`#109`).

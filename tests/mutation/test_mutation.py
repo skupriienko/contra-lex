@@ -1,4 +1,5 @@
 """Mutation-grade boundary tests for scoring thresholds and polarity flips."""
+
 from __future__ import annotations
 
 from contra_lex.chirality import detect_chirality
@@ -7,7 +8,9 @@ from contra_lex.rust_core.fallback import score_contra_proferentem
 
 
 def test_bilateral_reduces_asymmetry_vs_unilateral() -> None:
-    uni = score_contra_proferentem("Customer shall pay. Customer must comply. Provider may terminate at any time.")
+    uni = score_contra_proferentem(
+        "Customer shall pay. Customer must comply. Provider may terminate at any time."
+    )
     bi = score_contra_proferentem(
         "Each party shall pay. Both parties mutually agree. Either party may give reasonable notice."
     )

@@ -1,4 +1,5 @@
 """Example 3: Detect Abilene-paradox false consensus in an RFC."""
+
 from __future__ import annotations
 
 import json
