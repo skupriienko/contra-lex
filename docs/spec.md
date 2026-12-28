@@ -1,7 +1,7 @@
 # Contra-Lex (`contra-lex`) — Specification v1.0.0
 
 ## 1. Purpose & Scope
-`contra-lex` is a zero-dependency Python + Pure Safe Rust package for **adversarial contract, specification, and RFC linguistic auditing**. It composes six BWI capabilities into a deterministic, offline-first toolkit:
+`contra-lex` is a zero-dependency Python + Pure Safe Rust package for **adversarial contract, specification, and RFC linguistic auditing**. It composes six core capabilities into a deterministic, offline-first toolkit:
 1. **#109 Contra Proferentem Auditor**: Detects unilateral obligation/discretion/liability asymmetry, drafter ambiguity risk, and undefined capitalized terms in Contracts, SLAs, DPAs, and ToS.
 2. **#44 Zipf-Mandelbrot Analyzer**: Computes lexical concentration, Shannon entropy, hapax legomena ratio, and Zipf-Mandelbrot power-law exponents (`alpha`, `b`) to detect boilerplate padding or vocabulary collapse.
 3. **#96 Semantic Chirality Detector**: Identifies identical operational terms used with inverted or conflicting semantics across Engineering, Legal, and Product specifications.
