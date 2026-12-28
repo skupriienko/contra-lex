@@ -47,11 +47,13 @@ consensus = analyze_consensus_contour("Obviously everyone agrees, though concern
 
 ## Competitive Comparison Matrix
 
-| Capability | `contra-lex` | Manual Legal Review | Generic Diff Tools |
-| :--- | :---: | :---: | :---: |
-| Unilateral clause & chirality detection | Yes | Slow/Manual | No |
-| Zipf-Mandelbrot boilerplate profiling | Yes | No | No |
-| Pure-Safe Rust + Python MCP server | Yes (6 tools) | No | No |
+| Capability | `contra-lex` | `AWS Cedar` | `OPA / Rego` | `Z3 SMT` | `deonticProver` |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Unilateral contract clause audit | Yes (`contract.py`) | No | No | No | No |
+| Cross-team semantic chirality | Yes (`chirality.py`) | No | No | No | No |
+| Abilene-paradox consensus contour | Yes (`consensus.py`) | No | No | No | No |
+| Zipf-Mandelbrot boilerplate profile | Yes | No | No | No | No |
+| Pure-Safe Rust + Python MCP server | Yes (6 tools) | Rust core | Go engine | C++ lib | Prototype |
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/COMPETITIVE_RESEARCH.md](docs/COMPETITIVE_RESEARCH.md).
 
