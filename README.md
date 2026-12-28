@@ -2,14 +2,16 @@
 
 `contra-lex` is a zero-dependency Python and Pure Safe Rust auditor for adversarial contract review, cross-team semantic chirality detection, and RFC consensus analysis. It catches one-sided clauses, inverted operational definitions, and false-consensus hedging before teams sign or ship.
 
-## User & Customer Pain Points Solved
-
+## The Problem
 - **Hidden One-Sided Clauses (`#109`)**: Flags unilateral indemnity, termination without notice, sole-discretion traps, uncapped liability skew, drafter ambiguity, and undefined capitalized terms in contracts, SLAs, DPAs, and ToS.
 - **Boilerplate & Vocabulary Collapse (`#44`)**: Profiles Zipf-Mandelbrot exponents, Shannon entropy, and hapax legomena to expose padded or copy-pasted legal text.
 - **Cross-Team Semantic Chirality (`#96`, `#121`)**: Catches identical terms (such as `deletion`, `uptime`, `opt-out`, or `immutable`) used with opposite operational meanings across Engineering, Legal, and Product specs, and generates a Refraction glossary with canonical aliases.
 - **Abilene-Paradox False Consensus (`#53`, `#80`)**: Surfaces unchallenged "everyone agrees" phrasing alongside passive-conflict hedging contours in RFCs and ADRs.
 
-## Quick Start
+## Quickstart
+
+See below for `contra-lex` details and runnable verification examples.
+
 
 ### CLI
 ```bash
@@ -42,6 +44,16 @@ consensus = analyze_consensus_contour("Obviously everyone agrees, though concern
 - `contra_zipf_profile`
 - `contra_refract_glossary`
 - `contra_full_report`
+
+## Competitive Comparison Matrix
+
+| Capability | `contra-lex` | Manual Legal Review | Generic Diff Tools |
+| :--- | :---: | :---: | :---: |
+| Unilateral clause & chirality detection | Yes | Slow/Manual | No |
+| Zipf-Mandelbrot boilerplate profiling | Yes | No | No |
+| Pure-Safe Rust + Python MCP server | Yes (6 tools) | No | No |
+
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/COMPETITIVE_RESEARCH.md](docs/COMPETITIVE_RESEARCH.md).
 
 ## When NOT to Use
 
